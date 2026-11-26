@@ -22,12 +22,10 @@ ser.post("/api/bookmarks", (req : Request , res : Response)=>{
         id : Date.now() , 
         url : url  , 
         title : title  ,
-
     } ;
-
     TAB.push(newBookMark) ; 
     return res.status(201).json(newBookMark);
-    
+  
 } );
 ser.get("/api/bookmarks/:id", (req : Request , res : Response)=>{
    const IDreq = Number(req.params.id );
@@ -37,7 +35,6 @@ ser.get("/api/bookmarks/:id", (req : Request , res : Response)=>{
    if(bookMark)
    {
         return res.status(200).json(bookMark) ;
-
    }   
 } );
 ser.put("/api/bookmarks", (req : Request , res : Response)=>{
@@ -46,7 +43,7 @@ ser.put("/api/bookmarks", (req : Request , res : Response)=>{
     const inde = TAB.findIndex((a=>{a.id===idR})) ; 
         if(!exist)  return res.status(404).json({error : "non trouvé  ! "}) ; 
     
-    const { url , title } = req.body() ; 
+        const { url , title } = req.body() ; 
 
     TAB[inde] = {
         id : idR ,
@@ -74,6 +71,4 @@ ser.delete("/api/bookmarks/:id", (req : Request , res : Response)=>{
         return res.status(404).json({error : "non suppmrimé     "}) ;
     }
 } );
-
-ser.
-listen(3000, () => console.log("Serveur démarré sur le port 3000"));
+ser.listen(3000, () => console.log("Serveur démarré sur le port 3000"));
